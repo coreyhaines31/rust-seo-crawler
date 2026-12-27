@@ -5,8 +5,10 @@
 
 pub mod extract;
 pub mod robots;
+pub mod sitemap;
 pub mod urls;
 
 pub use extract::{parse_html, PageMeta};
 pub use robots::{has_noindex, header_noindex, parse_robots, Robots, RobotsRule, ROBOTS_AGENT};
+pub use sitemap::{parse_sitemap, Sitemap, SitemapError};
 pub use urls::{host_of, resolve_link, robots_url, sitemap_url, strip_fragment};
