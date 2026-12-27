@@ -3,6 +3,8 @@
 //!
 //! This is the Rust version of [blood-seo-crawler](https://github.com/coreyhaines31/blood-seo-crawler).
 
+pub mod robots;
 pub mod urls;
 
+pub use robots::{has_noindex, header_noindex, parse_robots, Robots, RobotsRule, ROBOTS_AGENT};
 pub use urls::{host_of, resolve_link, robots_url, sitemap_url, strip_fragment};
