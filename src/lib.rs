@@ -3,11 +3,16 @@
 //!
 //! This is the Rust version of [blood-seo-crawler](https://github.com/coreyhaines31/blood-seo-crawler).
 
+pub mod crawl;
 pub mod extract;
 pub mod robots;
 pub mod sitemap;
 pub mod urls;
 
+pub use crawl::{
+    crawl, is_broken, is_success, BlockedUrl, BrokenLink, DuplicateTitle, Fetch, Options, PageReport, Report, RobotsReport,
+    SitemapFailure, SitemapReport, USER_AGENT,
+};
 pub use extract::{parse_html, PageMeta};
 pub use robots::{has_noindex, header_noindex, parse_robots, Robots, RobotsRule, ROBOTS_AGENT};
 pub use sitemap::{parse_sitemap, Sitemap, SitemapError};
