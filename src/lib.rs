@@ -11,8 +11,8 @@ pub mod sitemap;
 pub mod urls;
 
 pub use crawl::{
-    crawl, is_broken, is_success, BlockedUrl, BrokenLink, DuplicateTitle, Fetch, Options, PageReport, Report, RobotsReport,
-    SitemapFailure, SitemapReport, USER_AGENT,
+    crawl, is_broken, is_success, BlockedUrl, BrokenLink, DuplicateTitle, Fetch, Options, PageReport, Report,
+    RobotsReport, SitemapFailure, SitemapReport, USER_AGENT,
 };
 pub use extract::{parse_html, PageMeta};
 pub use report::{exit_status, to_json, to_text};

@@ -93,8 +93,7 @@ fn parse_args<S: AsRef<str>>(argv: &[S]) -> Result<Command, String> {
                     Some(v) => v,
                     None => rest.next().ok_or_else(|| format!("{name} needs a value"))?,
                 };
-                let n: u64 =
-                    value.parse().map_err(|_| format!("{name} needs a whole number, not '{value}'"))?;
+                let n: u64 = value.parse().map_err(|_| format!("{name} needs a whole number, not '{value}'"))?;
                 match name {
                     "--max-pages" => args.max_pages = n,
                     "--max-sitemap-urls" => args.max_sitemap_urls = n,

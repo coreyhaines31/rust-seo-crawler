@@ -34,9 +34,8 @@ pub fn parse_sitemap(src: &str) -> Result<Sitemap, SitemapError> {
     let mut depth: usize = 0;
     let mut loc: Option<String> = None;
     loop {
-        let event = reader
-            .read_event()
-            .map_err(|e| SitemapError(format!("{e} at byte {}", reader.error_position())))?;
+        let event =
+            reader.read_event().map_err(|e| SitemapError(format!("{e} at byte {}", reader.error_position())))?;
         match event {
             Event::Start(tag) => {
                 depth += 1;

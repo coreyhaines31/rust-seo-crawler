@@ -44,7 +44,13 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Options { start: String::new(), max_pages: 100, check_external: true, max_sitemap_urls: 500, timeout_ms: 10_000 }
+        Options {
+            start: String::new(),
+            max_pages: 100,
+            check_external: true,
+            max_sitemap_urls: 500,
+            timeout_ms: 10_000,
+        }
     }
 }
 
@@ -281,7 +287,12 @@ pub fn crawl(opts: &Options) -> Report {
         .iter()
         .filter_map(|(target, found_on)| {
             let f = results.get(target).filter(|f| is_broken(f))?;
-            Some(BrokenLink { url: target.to_string(), status: f.status, error: f.error.clone(), found_on: found_on.to_vec() })
+            Some(BrokenLink {
+                url: target.to_string(),
+                status: f.status,
+                error: f.error.clone(),
+                found_on: found_on.to_vec(),
+            })
         })
         .collect();
 
@@ -309,10 +320,7 @@ pub fn crawl(opts: &Options) -> Report {
         external_links: external.len() as u64,
         sitemap,
         robots,
-        blocked: blocked
-            .into_iter()
-            .map(|b| BlockedUrl { found_on: referrers.get(&b).to_vec(), url: b })
-            .collect(),
+        blocked: blocked.into_iter().map(|b| BlockedUrl { found_on: referrers.get(&b).to_vec(), url: b }).collect(),
     }
 }
 
@@ -503,8 +511,7 @@ impl Crawler {
                 fetch.location = resolve_link(url, loc.trim()).unwrap_or_default();
             }
         }
-        let content_type =
-            headers.get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("").to_ascii_lowercase();
+        let content_type = headers.get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("").to_ascii_lowercase();
         let is_html = content_type.contains("text/html") || content_type.contains("application/xhtml");
         let x_robots = headers
             .get_all("x-robots-tag")

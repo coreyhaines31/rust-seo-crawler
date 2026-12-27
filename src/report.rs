@@ -78,7 +78,14 @@ fn write_text(s: &mut String, r: &Report) -> std::fmt::Result {
     s.push_str("\nSITEMAP\n");
     let m = &r.sitemap;
     if m.found {
-        writeln!(s, "  {}: {} URL(s) listed, {} checked, {} failing", m.url, m.urls_listed, m.urls_checked, m.failing.len())?;
+        writeln!(
+            s,
+            "  {}: {} URL(s) listed, {} checked, {} failing",
+            m.url,
+            m.urls_listed,
+            m.urls_checked,
+            m.failing.len()
+        )?;
         for f in &m.failing {
             writeln!(s, "  {}  {}", status_label(f.status), f.url)?;
             if !f.error.is_empty() {
@@ -131,9 +138,10 @@ fn write_list(s: &mut String, label: &str, items: &[String]) -> std::fmt::Result
 /// 0 when nothing is broken, 1 when there are broken links or failing sitemap URLs, or a crawled
 /// page failed (which covers a start page that nothing links to).
 pub fn exit_status(r: &Report) -> u8 {
-    let page_failed = r.pages.iter().any(|p| {
-        is_broken(&Fetch { status: p.status, error: p.error.clone(), location: p.redirect_to.clone() })
-    });
+    let page_failed = r
+        .pages
+        .iter()
+        .any(|p| is_broken(&Fetch { status: p.status, error: p.error.clone(), location: p.redirect_to.clone() }));
     if page_failed || !r.broken_links.is_empty() || !r.sitemap.failing.is_empty() {
         1
     } else {
@@ -213,7 +221,11 @@ mod tests {
                 status: 200,
                 urls_listed: 2,
                 urls_checked: 2,
-                failing: vec![SitemapFailure { url: "https://example.com/retired".into(), status: 410, ..Default::default() }],
+                failing: vec![SitemapFailure {
+                    url: "https://example.com/retired".into(),
+                    status: 410,
+                    ..Default::default()
+                }],
                 ..SitemapReport::default()
             },
             robots: RobotsReport {
@@ -251,7 +263,10 @@ mod tests {
     fn the_text_report_lists_what_robots_txt_blocked_and_where_it_was_found() {
         let text = to_text(&sample());
         assert_has(&text, "ROBOTS.TXT\n  https://example.com/robots.txt: 2 rule(s) apply to rust-seo-crawler\n");
-        assert_has(&text, "  1 URL(s) not requested because robots.txt disallows them\n  ---  https://example.com/admin\n");
+        assert_has(
+            &text,
+            "  1 URL(s) not requested because robots.txt disallows them\n  ---  https://example.com/admin\n",
+        );
         assert_has(&text, "       found on: https://example.com/\n                 https://example.com/sitemap.xml\n");
         assert_has(&text, "  robots.txt blocked:   1\n");
     }
@@ -267,8 +282,12 @@ mod tests {
 
         let mut r = sample();
         r.blocked.clear();
-        r.robots = RobotsReport { url: "https://example.com/robots.txt".into(), status: 404, ..RobotsReport::default() };
-        assert_has(&to_text(&r), "  none found at https://example.com/robots.txt, so every path is allowed\n  0 URL(s) not requested");
+        r.robots =
+            RobotsReport { url: "https://example.com/robots.txt".into(), status: 404, ..RobotsReport::default() };
+        assert_has(
+            &to_text(&r),
+            "  none found at https://example.com/robots.txt, so every path is allowed\n  0 URL(s) not requested",
+        );
         r.robots.error = "robots.txt answered 503, so every path is treated as disallowed".into();
         assert_has(&to_text(&r), "  https://example.com/robots.txt: robots.txt answered 503");
     }
@@ -276,7 +295,8 @@ mod tests {
     #[test]
     fn a_site_without_a_sitemap_says_so() {
         let mut r = sample();
-        r.sitemap = SitemapReport { url: "https://example.com/sitemap.xml".into(), status: 404, ..SitemapReport::default() };
+        r.sitemap =
+            SitemapReport { url: "https://example.com/sitemap.xml".into(), status: 404, ..SitemapReport::default() };
         assert_has(&to_text(&r), "  none found at https://example.com/sitemap.xml\n");
         r.sitemap.error = "sitemap is not valid XML".into();
         assert_has(&to_text(&r), "could not be read: sitemap is not valid XML");

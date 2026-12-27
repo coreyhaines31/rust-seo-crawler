@@ -92,12 +92,10 @@ fn serve(stream: TcpStream, config: Config) {
     let method = parts.next().unwrap_or("");
     let target = parts.next().unwrap_or("/");
     let path = target.split('?').next().unwrap_or("/");
-    let answer = if method == "GET" || method == "HEAD" {
-        route(path, config)
-    } else {
-        Answer::text(405, "method not allowed")
-    };
-    let mut out = format!("HTTP/1.1 {} Fixture\r\nconnection: close\r\ncontent-length: {}\r\n", answer.status, answer.body.len());
+    let answer =
+        if method == "GET" || method == "HEAD" { route(path, config) } else { Answer::text(405, "method not allowed") };
+    let mut out =
+        format!("HTTP/1.1 {} Fixture\r\nconnection: close\r\ncontent-length: {}\r\n", answer.status, answer.body.len());
     for (name, value) in &answer.headers {
         out.push_str(&format!("{name}: {value}\r\n"));
     }
